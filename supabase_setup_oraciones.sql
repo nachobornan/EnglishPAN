@@ -4,7 +4,7 @@
 -- Ejecuta este script en el editor SQL de tu panel de Supabase.
 
 -- 1. Crear la tabla de oraciones si no existe
-CREATE TABLE IF NOT EXISTS public.oraciones (
+CREATE TABLE IF NOT EXISTS english_pan.oraciones (
     id SERIAL PRIMARY KEY,
     traduccion TEXT NOT NULL,
     parte1 TEXT,
@@ -16,20 +16,20 @@ CREATE TABLE IF NOT EXISTS public.oraciones (
 );
 
 -- 2. Habilitar seguridad de nivel de fila (RLS)
-ALTER TABLE public.oraciones ENABLE ROW LEVEL SECURITY;
+ALTER TABLE english_pan.oraciones ENABLE ROW LEVEL SECURITY;
 
 -- 3. Crear políticas para lectura y escritura de usuarios autenticados
-DROP POLICY IF EXISTS "Allow read access to authenticated users" ON public.oraciones;
-DROP POLICY IF EXISTS "Allow write access to authenticated users" ON public.oraciones;
+DROP POLICY IF EXISTS "Allow read access to authenticated users" ON english_pan.oraciones;
+DROP POLICY IF EXISTS "Allow write access to authenticated users" ON english_pan.oraciones;
 
-CREATE POLICY "Allow read access to authenticated users" ON public.oraciones
+CREATE POLICY "Allow read access to authenticated users" ON english_pan.oraciones
     FOR SELECT TO authenticated USING (true);
 
-CREATE POLICY "Allow write access to authenticated users" ON public.oraciones
+CREATE POLICY "Allow write access to authenticated users" ON english_pan.oraciones
     FOR ALL TO authenticated USING (true) WITH CHECK (true);
 
 -- 4. Sembrar datos iniciales (solo si la tabla está vacía)
-INSERT INTO public.oraciones (traduccion, parte1, parte2, parte3, parte4, parte5)
+INSERT INTO english_pan.oraciones (traduccion, parte1, parte2, parte3, parte4, parte5)
 SELECT o.traduccion, o.parte1, o.parte2, o.parte3, o.parte4, o.parte5
 FROM (VALUES
 ('Ellos fueron a nueva york', 'They', 'went', 'to new york', NULL, NULL),
@@ -63,4 +63,4 @@ FROM (VALUES
 ('Mientras estudiaba, mis amigos me llamaron.', 'While', 'I was studying', 'my friends', 'called me.', NULL),
 ('Se lastimó la pierna mientras jugaba al fútbol.', 'She hurt', 'her leg', 'while she', 'was playing', 'football.')
 ) AS o(traduccion, parte1, parte2, parte3, parte4, parte5)
-WHERE NOT EXISTS (SELECT 1 FROM public.oraciones LIMIT 1);
+WHERE NOT EXISTS (SELECT 1 FROM english_pan.oraciones LIMIT 1);
